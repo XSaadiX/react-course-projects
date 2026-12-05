@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  color: #333;
+}
+
+.steps {
+  width: 600px;
+  background-color: #f7f7f7;
+  border-radius: 7px;
+  padding: 25px 100px;
+  margin: 100px auto;
+}
+
+.numbers {
+  display: flex;
+  justify-content: space-between;
+}
+
+.numbers > div {
+  height: 40px;
+  aspect-ratio: 1;
+  background-color: #e7e7e7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.numbers .active {
+  background-color: #7950f2;
+  color: #fff;
+}
+
+.message {
+  text-align: center;
+  font-size: 20px;
+  margin: 40px 0;
+  font-weight: bold;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.buttons button {
+  border: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.buttons button span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+h3 {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.close {
+  /* position: absolute; */
+  top: 16px;
+  right: 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 40px;
+  color: inherit;
+}
+
+.close:hover {
+  color: #7950f2;
+}
+.page-title{text-align:center;font-size:32px;margin:40px 0 0;color:#16181d}
+.numbers div{cursor:pointer}
+.numbers .active{background-color:#087ea4 !important;color:#fff}
+.numbers .done{font-weight:800}
+.track{height:6px;background:#e7e7e7;border-radius:3px;margin:18px 0 0;overflow:hidden}
+.track i{display:block;height:100%;background:#087ea4;transition:width .3s}
+.badge{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:#d1fae5;color:#065f46;vertical-align:middle;margin-left:6px}
+.badge.next{background:#fef3c7;color:#92400e}
+.detail{font-size:16px;font-weight:400;margin-top:10px;color:#444}
+.hint{text-align:center;font-size:13px;color:#888;margin-top:16px}
+button:disabled{opacity:.45;cursor:not-allowed}

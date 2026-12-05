@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saadi's React Projects</title>
+<meta name="description" content="17 projects from Jonas Schmedtmann's Ultimate React Course, rebuilt and personalized by Saadi Shamallakh. 14 live demos.">
+<meta name="author" content="Saadi Shamallakh">
+<link rel="canonical" href="https://xsaadix.github.io/react-course-projects/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saadi's React Projects">
+<meta property="og:title" content="Saadi's React Projects: 17 apps from the Ultimate React Course">
+<meta property="og:description" content="Live demos of every course project, rebuilt and personalized: The Wild Oasis, WorldWise, Fast React Pizza, usePopcorn and more.">
+<meta property="og:url" content="https://xsaadix.github.io/react-course-projects/">
+<meta property="og:image" content="https://xsaadix.github.io/react-course-projects/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saadi's React Projects">
+<meta name="twitter:description" content="17 apps from the Ultimate React Course, rebuilt and personalized. 14 live demos.">
+<meta name="twitter:image" content="https://xsaadix.github.io/react-course-projects/preview.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday portfolio: confident, dense, scannable
+   IDEA a project wall: every course project as a live, clickable card, grouped by the course's five lines
+   PICTURE the wall itself: a coloured stripe per part, the app's key skill in large type
+   COLOUR React ink ground at night, white by day, cyan lead, the hub's four part colours
+   TYPE Inter Tight 800 display + Inter text
+   LAYOUT title band with counts and filters, then a responsive card grid; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181d);--panel:light-dark(#f6f7f9,#20232a);--ink:light-dark(#16181d,#f2f4f8);--mute:light-dark(#5e6772,#a3acb9);--rule:light-dark(#e3e6ea,#343a46);--cy:light-dark(#087ea4,#58c4dc);--p1:light-dark(#087ea4,#58c4dc);--p2:light-dark(#c2410c,#fb923c);--p3:light-dark(#be123c,#fb7185);--p4:light-dark(#15803d,#4ade80);--p5:light-dark(#16181d,#f2f4f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:var(--cy)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel);border-bottom:1px solid var(--rule)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-wrap:balance}
+.top p{color:var(--mute);margin:12px 0 0;max-width:62ch}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nums div{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:12px}
+.nums b{display:block;font:800 clamp(24px,3.4vw,32px)/1 "Inter Tight",sans-serif}
+.nums span{font-size:13px;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filters button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>17 React projects, all live</h1>
+      <p>Every project from Jonas Schmedtmann's Ultimate React Course, rebuilt and personalized by Saadi Shamallakh, and hosted so you can click through them. Each one notes what I changed from the course version.</p>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="nums">
+      <div><b>14</b><span>live apps</span></div>
+      <div><b>17</b><span>course projects</span></div>
+      <div><b>84 h</b><span>of course</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--bg)}
+.card .stripe{height:8px;background:var(--c)}
+.card .body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute)}
+.meta b{color:var(--c);font-weight:700}
+.card h3{font-size:22px}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.skills li{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--rule)}
+.changed{font-size:14.5px;margin:0}
+.changed b{font-weight:600}
+.card .go{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:6px}
+.card .go a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--cy);color:var(--bg);font-weight:700;text-decoration:none}
+.card .go span{font-size:13px;color:var(--mute)}
+.card .go a.src{background:none;color:var(--ink);border:1px solid var(--rule)}
+.card.nolive .go a{background:none;color:var(--ink);border:1px solid var(--rule)}
+.empty{color:var(--mute)}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.foot{background:var(--panel);border-top:1px solid var(--rule)}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.foot h2{font-size:20px;margin-bottom:6px}
+.foot p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div><h2>How these are hosted</h2><p>Each app is a static build on GitHub Pages, with source in <a href="https://github.com/XSaadiX/react-course-projects">XSaadiX/react-course-projects</a>. Where the course used a live back end (Supabase, OMDb, json-server, weather and FX APIs), I replaced it with built-in data stored in your browser, so every demo works without a server.</p></div>
+    <div><h2>Credit</h2><p>Projects, designs and sample data come from <a href="https://www.udemy.com/course/the-ultimate-react-course/">The Ultimate React Course</a> by Jonas Schmedtmann. The rebuilds, offline back ends and added features are mine.</p></div>
+    <div><h2>More</h2><p><a href="https://github.com/XSaadiX">GitHub</a> · <a href="https://www.linkedin.com/in/saadi-shamallakh/">LinkedIn</a> · <a href="https://ude.my/UC-235278bc-8295-422a-8760-4842c8a73117">Certificate</a></p></div>
+  </div>
+</footer>
+
+<script>
+{
+const PARTS = {1:['Part 1','Fundamentals','var(--p1)'],2:['Part 2','Intermediate','var(--p2)'],3:['Part 3','Advanced + Redux','var(--p3)'],4:['Part 4','Professional','var(--p4)'],5:['Part 5','Next.js','var(--p5)']};
+const P = [
+  [1,'Saadi\'s Pizza Co.','https://xsaadix.github.io/react-course-projects/pizza-menu/',['Components','Props','JSX','Lists'],'Filters (vegetarian, available), price sorting, a live order tally, and opening hours on Cairo time.'],
+  [1,'Roadmap Steps','https://xsaadix.github.io/react-course-projects/steps/',['useState','Events','children prop'],'Turned the 3-step demo into my real roadmap, with a progress bar, clickable steps and arrow-key navigation.'],
+  [1,'Far Away trip packer','https://xsaadix.github.io/react-course-projects/far-away/',['Controlled forms','Lifting state','Derived state'],'The list is saved in the browser. Added quick-start packing presets, Pack all, a progress meter, and an inline confirm in place of window.confirm.'],
+  [1,'Eat-\'N-Split','https://xsaadix.github.io/react-course-projects/eat-n-split/',['State management','Child-to-parent','Forms'],'Choice of EGP, AED, USD or EUR, a net balance, Settle up, a recent-activity log, saved data, and generated avatars.'],
+  [2,'React challenges','https://xsaadix.github.io/react-course-projects/challenges/',['Composition','Reusable components','Effects'],'Seven exercises in one tabbed app: Date Counter, Flashcards, Accordion, Tip Calculator, Text Expander, Star Rating and Currency Converter.'],
+  [2,'usePopcorn','https://xsaadix.github.io/react-course-projects/usepopcorn/',['useEffect','Custom hooks','useRef','Cleanup'],'Works offline with a 34-film catalog and generated posters. Search covers directors, actors and genres. Watched list sorts four ways.'],
+  [2,'Classy Weather','https://xsaadix.github.io/react-course-projects/classy-weather/',['Class components','Lifecycle methods'],'Quick picks for the GCC cities YallaMotor serves, a °C/°F toggle, and an offline forecast built from typical climate.'],
+  [3,'The React Quiz','https://xsaadix.github.io/react-course-projects/react-quiz/',['useReducer','Context API','Timers'],'Added an advanced round of 7 questions I wrote on Parts 3–5, round selection, a saved best score, and a review of wrong answers.'],
+  [3,'WorldWise','https://xsaadix.github.io/react-course-projects/worldwise/',['React Router','URL state','Context + reducer','Leaflet','Lazy loading'],'Replaced json-server with in-browser storage and drew a vector world map with no tile server. Offline reverse geocoding finds the country and nearby city.'],
+  [3,'Atomic Blog','https://xsaadix.github.io/react-course-projects/atomic-blog/',['Context optimization','memo','useMemo','useCallback'],'The first posts are my own lessons from the course. The bundle went from 2.9 MB to 0.8 MB by importing only one faker locale.'],
+  [3,'Workout Timer','https://xsaadix.github.io/react-course-projects/workout-timer/',['Performance','useEffect closures'],'The course\'s performance-challenge app, rebranded, with its click sound re-encoded as MP3 so it plays in every browser.'],
+  [3,'React-Redux Bank','https://xsaadix.github.io/react-course-projects/redux-bank/',['Redux','Redux Toolkit','Thunks'],'Added EGP and AED deposits, with fixed sample exchange rates in place of the live FX API.'],
+  [4,'Fast React Pizza Co.','https://xsaadix.github.io/react-course-projects/fast-react-pizza/',['Router loaders + actions','Tailwind','RTK','useFetcher'],'The course\'s real 18-pizza menu with pizzas drawn in code, orders stored locally with delivery estimates, and a recent-orders list on the home page.'],
+  [4,'The Wild Oasis','https://xsaadix.github.io/react-course-projects/the-wild-oasis/',['React Query','Styled Components','Compound components','Auth','Charts','Dark mode'],'Replaced Supabase with an in-browser database seeded from the course data, covering cabins, bookings, guests, settings, auth and image uploads. The login is filled in and there is a Reset demo data button.'],
+  [5,'Next.js intro + manual SSR','',['SSR','Hydration','React Server Components'],'Learning projects about how SSR and RSC work. They need a Node server, so there is no static demo.'],
+  [5,'The Wild Oasis website','',['App Router','Server Actions','NextAuth','Caching','Streaming'],'The guest-facing Next.js app. It needs a server and Supabase, so the right home for it is a Vercel deploy from my GitHub.'],
+  [5,'Pages Router project','',['getStaticProps','getServerSideProps','API routes'],'Legacy Next.js routing, kept for comparison with the App Router.']
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid = document.getElementById('grid'), fl = document.getElementById('filters');
+let cur = 'all';
+fl.innerHTML = [['all','All 17']].concat(Object.entries(PARTS).map(([k,v]) => [k, v[0]+': '+v[1]])).map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+function render(){
+  const list = P.filter(p => cur==='all' || String(p[0])===cur);
+  grid.innerHTML = list.map(([pt,name,url,skills,changed]) => { const [pn,pl,c] = PARTS[pt]; return `<article class="card ${url?'':'nolive'}" style="--c:${c}"><div class="stripe"></div><div class="body"><div class="meta"><b>${pn}</b><span>${esc(pl)}</span></div><h3>${esc(name)}</h3><ul class="skills">${skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="changed"><b>${url?'What I changed:':'Note:'}</b> ${esc(changed)}</p><div class="go">${url?`<a href="${url}">Open live demo</a><a class="src" href="https://github.com/XSaadiX/react-course-projects/tree/main/apps/${url.split('/').filter(Boolean).pop()}">Source</a>`:`<a href="https://github.com/jonasschmedtmann/ultimate-react-course">Course code</a><span>Server-rendered, no static demo</span>`}</div></div></article>`; }).join('') || '<p class="empty">No projects in this part.</p>';
+}
+fl.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; cur = b.dataset.k; fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); render(); });
+render();
+}
+</script>
+</body>
+</html>
