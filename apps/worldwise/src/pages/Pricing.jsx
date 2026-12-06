@@ -1,12 +1,12 @@
 // Uses the same styles as Product
-import PageNav from "../components/PageNav";
 import styles from "./Product.module.css";
+import PageNav from '../components/PageNav'
+
 
 export default function Product() {
   return (
     <main className={styles.product}>
-      <PageNav />
-
+      <PageNav/>
       <section>
         <div>
           <h2>

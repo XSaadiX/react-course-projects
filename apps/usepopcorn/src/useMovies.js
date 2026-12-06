@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { catalog, searchMovies } from "./catalog";
 
+const KEY = "2b6b0403";
 
 export function useMovies(query) {
   const [movies, setMovies] = useState([]);
@@ -18,11 +18,18 @@ export function useMovies(query) {
           setIsLoading(true);
           setError("");
 
-          const results = await searchMovies(query, controller.signal);
-          if (!results.length)
-            throw new Error("No movie in the offline catalog matches that. Try Nolan, Pixar or sci-fi.");
+          const res = await fetch(
+            `https://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
+            { signal: controller.signal }
+          );
 
-          setMovies(results);
+          if (!res.ok)
+            throw new Error("Something went wrong with fetching movies");
+
+          const data = await res.json();
+          if (data.Response === "False") throw new Error("Movie not found");
+
+          setMovies(data.Search);
           setError("");
         } catch (err) {
           if (err.name !== "AbortError") {
@@ -35,7 +42,7 @@ export function useMovies(query) {
       }
 
       if (query.length < 3) {
-        setMovies(catalog.slice(0, 12));
+        setMovies([]);
         setError("");
         return;
       }

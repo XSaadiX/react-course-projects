@@ -176,7 +176,7 @@ function Archive() {
 }
 
 function Footer() {
-  return <footer>&copy; Saadi's Atomic Blog · notes from the Ultimate React Course</footer>;
+  return <footer>&copy; by The Atomic Blog ✌️</footer>;
 }
 
 export default App;

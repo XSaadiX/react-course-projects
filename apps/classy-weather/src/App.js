@@ -1,9 +1,6 @@
 import React from "react";
-import { geocode, forecast, cityNames } from "./climate";
 
-const QUICK = ["Cairo", "Dubai", "Riyadh", "Doha", "Kuwait City", "Muscat", "Manama", "London"];
-
-function getWeatherIcon(wmoCode) {
+export function getWeatherIcon(wmoCode) {
   const icons = new Map([
     [[0], "☀️"],
     [[1], "🌤"],
@@ -21,7 +18,7 @@ function getWeatherIcon(wmoCode) {
   return icons.get(arr);
 }
 
-function convertToFlag(countryCode) {
+export function convertToFlag(countryCode) {
   const codePoints = countryCode
     .toUpperCase()
     .split("")
@@ -32,19 +29,15 @@ function convertToFlag(countryCode) {
 function formatDay(dateStr) {
   return new Intl.DateTimeFormat("en", {
     weekday: "short",
-  }).format(new Date(dateStr + "T12:00:00"));
+  }).format(new Date(dateStr));
 }
-
-const toUnit = (c, unit) => (unit === "F" ? c * 1.8 + 32 : c);
 
 class App extends React.Component {
   state = {
     location: "",
+    weather: {},
     isLoading: false,
     displayLocation: "",
-    weather: {},
-    unit: "C",
-    error: "",
   };
 
   fetchWeather = async () => {
@@ -52,110 +45,81 @@ class App extends React.Component {
 
     try {
       this.setState({ isLoading: true });
+      // 1) Getting location (geocoding)
+      const geoRes = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${this.state.location}`
+      );
+      const geoData = await geoRes.json();
+      // console.log(geoData);
 
-      // 1) Getting location (offline geocoding)
-      await new Promise((r) => setTimeout(r, 200));
-      const geo = geocode(this.state.location);
-      if (!geo) throw new Error("Location not found");
+      if (!geoData.results) throw new Error("Location not found");
 
+      const { latitude, longitude, timezone, name, country_code } =
+        geoData.results.at(0);
       this.setState({
-        displayLocation: `${geo.name} ${convertToFlag(geo.country_code)}`,
-        error: "",
+        displayLocation: `${name} ${convertToFlag(country_code)}`,
       });
 
-      // 2) Forecast generated from typical climate for this time of year
-      this.setState({ weather: forecast(geo) });
+      // 2) Getting actual weather
+      const weatherRes = await fetch(
+        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&timezone=${timezone}&daily=weather_code,temperature_2m_max,temperature_2m_min`
+      );
+      const weatherData = await weatherRes.json();
+      this.setState({ weather: weatherData.daily });
     } catch (err) {
-      this.setState({ weather: {}, error: err.message });
+      console.log(err);
     } finally {
       this.setState({ isLoading: false });
     }
   };
 
-  setLocation = (e) => this.setState({ location: e.target.value });
+  setLocation = (e) => {
+    this.setState({ location: e.target.value });
+  };
 
-  // useEffect []
   componentDidMount() {
     // this.fetchWeather();
-
-    let saved = "";
-    let unit = "C";
-    try {
-      saved = localStorage.getItem("location") || "Cairo";
-      unit = localStorage.getItem("unit") || "C";
-    } catch (e) {
-      saved = "Cairo";
-    }
-    this.setState({ location: saved, unit });
+    this.setState({
+      location: localStorage.getItem("location") || "",
+    });
   }
 
-  // useEffect [location]
   componentDidUpdate(prevProps, prevState) {
-    if (this.state.location !== prevState.location) {
+    if (prevState.location !== this.state.location) {
       this.fetchWeather();
-
-      try {
-        localStorage.setItem("location", this.state.location);
-      } catch (e) {}
+      localStorage.setItem("location", this.state.location);
     }
   }
 
   render() {
     return (
-      <div className="app">
+      <div className='app'>
         <h1>Classy Weather</h1>
         <Input
           location={this.state.location}
           onChangeLocation={this.setLocation}
         />
-        <div className="quick">
-          {QUICK.map((c) => (
+
+        <button onClick={this.fetchWeather}>Get Weather</button>
+        {/* My addition: quick picks for the GCC markets I work on */}
+        <div className='quick'>
+          {["Cairo", "Dubai", "Riyadh", "Doha", "Kuwait City", "Muscat", "Manama"].map((c) => (
             <button key={c} onClick={() => this.setState({ location: c })}>
               {c}
             </button>
           ))}
         </div>
-        <div className="unit">
-          {["C", "F"].map((u) => (
-            <button
-              key={u}
-              className={this.state.unit === u ? "on" : ""}
-              onClick={() => {
-                this.setState({ unit: u });
-                try {
-                  localStorage.setItem("unit", u);
-                } catch (e) {}
-              }}
-            >
-              &deg;{u}
-            </button>
-          ))}
-        </div>
-        {this.state.error && this.state.location.length >= 2 && (
-          <p className="err">
-            Not in the offline city list. Try: {cityNames.slice(0, 10).join(", ")}…
-          </p>
-        )}
-
-        {this.state.isLoading && <p className="loader">Loading...</p>}
-
-        {this.state.weather.weathercode && (
+        {this.state.isLoading && <p className='loader'>Loading...</p>}
+        {this.state.weather.weather_code && !this.state.isLoading && (
           <Weather
             weather={this.state.weather}
-            location={this.state.displayLocation}
-            unit={this.state.unit}
+            location={this.state.location}
           />
         )}
-        <p className="note">
-          Offline demo: the forecast is generated from typical climate for this
-          time of year, because live weather APIs can't be called from this host.
-          Built by Saadi with class components.
-        </p>
       </div>
     );
   }
 }
-
 export default App;
 
 class Input extends React.Component {
@@ -163,8 +127,8 @@ class Input extends React.Component {
     return (
       <div>
         <input
-          type="text"
-          placeholder="Search from location..."
+          type='text'
+          placeholder='Enter city name'
           value={this.props.location}
           onChange={this.props.onChangeLocation}
         />
@@ -174,22 +138,19 @@ class Input extends React.Component {
 }
 
 class Weather extends React.Component {
-  componentWillUnmount() {
-    console.log("Weather will unmount");
-  }
+  componentWillUnmount() {}
 
   render() {
     const {
       temperature_2m_max: max,
       temperature_2m_min: min,
       time: dates,
-      weathercode: codes,
+      weather_code: codes,
     } = this.props.weather;
-
     return (
       <div>
         <h2>Weather {this.props.location}</h2>
-        <ul className="weather">
+        <ul className='weather'>
           {dates.map((date, i) => (
             <Day
               date={date}
@@ -198,7 +159,6 @@ class Weather extends React.Component {
               code={codes.at(i)}
               key={date}
               isToday={i === 0}
-              unit={this.props.unit}
             />
           ))}
         </ul>
@@ -209,16 +169,13 @@ class Weather extends React.Component {
 
 class Day extends React.Component {
   render() {
-    const { date, code, isToday, unit } = this.props;
-    const max = toUnit(this.props.max, unit);
-    const min = toUnit(this.props.min, unit);
-
+    const { date, max, min, code, isToday } = this.props;
     return (
-      <li className="day">
+      <li className='day'>
         <span>{getWeatherIcon(code)}</span>
         <p>{isToday ? "Today" : formatDay(date)}</p>
         <p>
-          {Math.floor(min)}&deg; &mdash; <strong>{Math.ceil(max)}&deg;</strong>
+          {Math.floor(min)}&deg; &mdash;<strong> {Math.ceil(max)}&deg;</strong>
         </p>
       </li>
     );

@@ -1,5 +1,5 @@
-import { memo, useEffect, useState } from "react";
-import clickSound from "./ClickSound.mp3";
+import { useState } from 'react';
+import clickSound from './ClickSound.mp3';
 
 function Calculator({ workouts, allowSound }) {
   const [number, setNumber] = useState(workouts.at(0).numExercises);
@@ -7,55 +7,15 @@ function Calculator({ workouts, allowSound }) {
   const [speed, setSpeed] = useState(90);
   const [durationBreak, setDurationBreak] = useState(5);
 
-  const [duration, setDuration] = useState(0);
-
-  // const playSound = useCallback(
-  //   function () {
-  //     if (!allowSound) return;
-  //     const sound = new Audio(clickSound);
-  //     sound.play();
-  //   },
-  //   [allowSound]
-  // );
-
-  useEffect(
-    function () {
-      setDuration((number * sets * speed) / 60 + (sets - 1) * durationBreak);
-    },
-    [number, sets, speed, durationBreak]
-  );
-
-  useEffect(
-    function () {
-      const playSound = function () {
-        if (!allowSound) return;
-        const sound = new Audio(clickSound);
-        sound.play();
-      };
-
-      playSound();
-    },
-    [duration, allowSound]
-  );
-
-  useEffect(
-    function () {
-      console.log(duration, sets);
-      document.title = `Your ${number}-exercise workout`;
-    },
-    [number, duration, sets]
-  );
-
+  const duration = (number * sets * speed) / 60 + (sets - 1) * durationBreak;
   const mins = Math.floor(duration);
   const seconds = (duration - mins) * 60;
 
-  function handleInc() {
-    setDuration((duration) => Math.floor(duration) + 1);
-  }
-
-  function handleDec() {
-    setDuration((duration) => (duration > 1 ? Math.ceil(duration) - 1 : 0));
-  }
+  const playSound = function () {
+    if (!allowSound) return;
+    const sound = new Audio(clickSound);
+    sound.play();
+  };
 
   return (
     <>
@@ -73,9 +33,9 @@ function Calculator({ workouts, allowSound }) {
         <div>
           <label>How many sets?</label>
           <input
-            type="range"
-            min="1"
-            max="5"
+            type='range'
+            min='1'
+            max='5'
             value={sets}
             onChange={(e) => setSets(e.target.value)}
           />
@@ -84,10 +44,10 @@ function Calculator({ workouts, allowSound }) {
         <div>
           <label>How fast are you?</label>
           <input
-            type="range"
-            min="30"
-            max="180"
-            step="30"
+            type='range'
+            min='30'
+            max='180'
+            step='30'
             value={speed}
             onChange={(e) => setSpeed(e.target.value)}
           />
@@ -96,9 +56,9 @@ function Calculator({ workouts, allowSound }) {
         <div>
           <label>Break length</label>
           <input
-            type="range"
-            min="1"
-            max="10"
+            type='range'
+            min='1'
+            max='10'
             value={durationBreak}
             onChange={(e) => setDurationBreak(e.target.value)}
           />
@@ -106,16 +66,16 @@ function Calculator({ workouts, allowSound }) {
         </div>
       </form>
       <section>
-        <button onClick={handleDec}>–</button>
+        <button onClick={() => {}}>–</button>
         <p>
-          {mins < 10 && "0"}
-          {mins}:{seconds < 10 && "0"}
+          {mins < 10 && '0'}
+          {mins}:{seconds < 10 && '0'}
           {seconds}
         </p>
-        <button onClick={handleInc}>+</button>
+        <button onClick={() => {}}>+</button>
       </section>
     </>
   );
 }
 
-export default memo(Calculator);
+export default Calculator;

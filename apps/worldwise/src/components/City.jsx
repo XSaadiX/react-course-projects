@@ -1,9 +1,9 @@
-import { useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { useCities } from "../contexts/CitiesContext";
-import BackButton from "./BackButton";
 import styles from "./City.module.css";
-import Spinner from "./Spinner";
+import { useParams, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
+import { useCities } from "../contexts/CitiesContext.jsx";
+import Spinner from "./Spinner.jsx";
+import ButtonBack from "./BackButton.jsx";
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en", {
@@ -21,49 +21,67 @@ function City() {
     function () {
       getCity(id);
     },
-    [id, getCity]
+    [id,getCity],
   );
 
-  const { cityName, emoji, date, notes } = currentCity;
+  const [searchParams, setSearchParams] = useSearchParams();
+  let lat = searchParams.get("lat");
+  let lng = searchParams.get("lng");
 
-  if (isLoading) return <Spinner />;
+  console.log(id);
 
-  return (
-    <div className={styles.city}>
-      <div className={styles.row}>
-        <h6>City name</h6>
-        <h3>
-          <span>{emoji}</span> {cityName}
-        </h3>
-      </div>
-
-      <div className={styles.row}>
-        <h6>You went to {cityName} on</h6>
-        <p>{formatDate(date || null)}</p>
-      </div>
-
-      {notes && (
-        <div className={styles.row}>
-          <h6>Your notes</h6>
-          <p>{notes}</p>
-        </div>
-      )}
-
-      <div className={styles.row}>
-        <h6>Learn more</h6>
-        <a
-          href={`https://en.wikipedia.org/wiki/${cityName}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Check out {cityName} on Wikipedia &rarr;
-        </a>
-      </div>
-
+  if (isLoading)
+    return (
       <div>
-        <BackButton />
+        {" "}
+        <Spinner />
       </div>
-    </div>
+    );
+
+  const { cityName, emoji, date, notes } = currentCity;
+  console.log(
+    cityName,
+    " ***********************************************************************************************************************",
+  );
+  return (
+    <>
+      <h1>City {`${id}`}</h1>
+      <div className={styles.city}>
+        <div className={styles.row}>
+          <h6>City name</h6>
+          <h3>
+            <span>{emoji}</span> {cityName}
+          </h3>
+        </div>
+
+        <div className={styles.row}>
+          <h6>You went to {cityName} on</h6>
+          <p>{formatDate(date || null)}</p>
+        </div>
+
+        {notes && (
+          <div className={styles.row}>
+            <h6>Your notes</h6>
+            <p>{notes}</p>
+          </div>
+        )}
+
+        <div className={styles.row}>
+          <h6>Learn more</h6>
+          <a
+            href={`https://en.wikipedia.org/wiki/${cityName}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Check out {cityName} on Wikipedia &rarr;
+          </a>
+        </div>
+
+        <div>
+          <ButtonBack />
+        </div>
+      </div>
+    </>
   );
 }
 

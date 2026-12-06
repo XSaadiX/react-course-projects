@@ -257,14 +257,3 @@ progress {
   font-size: inherit;
   padding: 0.8rem;
 }
-.rounds{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;margin:2.4rem 0}
-.round{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start;text-align:left;padding:1.4rem 2rem;border-radius:12px;border:2px solid var(--color-dark);background:var(--color-darkest);color:var(--color-light);font:inherit;cursor:pointer;min-width:20rem}
-.round b{font-size:1.8rem}
-.round span{font-size:1.3rem;opacity:.75}
-.round.on{border-color:var(--color-theme)}
-.review{width:52rem;max-width:100%;margin:0 auto 2.4rem;text-align:left}
-.review h4{font-size:1.8rem;margin-bottom:1.2rem}
-.review li{list-style:none;background:var(--color-dark);border-radius:12px;padding:1.4rem 1.8rem;margin-bottom:1rem;font-size:1.5rem}
-.review li p+p{margin-top:.6rem}
-.bad{color:#ff8787;text-decoration:line-through}
-.good{color:#8ce99a;font-weight:600}

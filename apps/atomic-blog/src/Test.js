@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function SlowComponent() {
+function  SlowComponent() {
   // If this is too slow on your maching, reduce the `length`
   const words = Array.from({ length: 100_000 }, () => "WORD");
   return (
@@ -22,20 +22,20 @@ function Counter({ children }) {
       <button onClick={() => setCount((c) => c + 1)}>Increase: {count}</button>
 
       {children}
-    </div>
+    </div> 
   );
 }
 
 export default function Test() {
-  // const [count, setCount] = useState(0);
-  // return (
-  //   <div>
-  //     <h1>Slow counter?!?</h1>
-  //     <button onClick={() => setCount((c) => c + 1)}>Increase: {count}</button>
+//   const [count, setCount] = useState(0);
+//   return (
+//     <div>
+//       <h1>Slow counter?!?</h1>
+//       <button onClick={() => setCount((c) => c + 1)}>Increase: {count}</button>
 
-  //     <SlowComponent />
-  //   </div>
-  // );
+//       <SlowComponent />
+//     </div>
+//   );
 
   return (
     <div>

@@ -167,16 +167,8 @@ form h2 {
   letter-spacing: -0.5px;
   margin-bottom: 1.6rem;
 }
-.top{max-width:1000px;margin:3rem auto 0;display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;align-items:baseline;justify-content:space-between;padding:0 2rem}
-.top h1{font-size:3.6rem;color:#ff922b}
-.top p{font-size:1.6rem;color:#495057}
-.top label{font-size:1.5rem;font-weight:600}
-.top select{font:inherit;padding:.6rem 1rem;border-radius:7px;border:1px solid #ffd8a8}
-.btns{display:flex;gap:1rem;align-items:center;grid-row:span 2;justify-content:end}
-.link{background:none;border:none;color:#868e96;font:inherit;font-size:1.4rem;text-decoration:underline;cursor:pointer}
-.history{max-width:1000px;margin:3rem auto;padding:0 2rem}
-.history h2{font-size:2rem;margin-bottom:1rem}
-.history li{display:flex;gap:2rem;font-size:1.5rem;padding:.8rem 0;border-bottom:1px solid #ffe8cc}
-.history li span:first-child{color:#868e96;min-width:9ch}
-@media(max-width:700px){.app{grid-template-columns:1fr;margin:3rem 1.6rem}}
-.cur{display:flex;gap:.8rem;align-items:center;font-size:1.5rem;font-weight:600}
+
+/* Saadi: header with the overall balance */
+.saadi-top{max-width:80rem;margin:4rem auto 0;padding:0 2rem;display:flex;flex-wrap:wrap;gap:1rem 2.4rem;align-items:baseline}
+.saadi-top h1{font-size:3.6rem;color:#ff922b}
+.saadi-top p{font-size:1.6rem;color:#495057}

@@ -1,107 +1,76 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
-import {
-  MapContainer,
-  GeoJSON,
-  Marker,
-  Popup,
-  useMap,
-  useMapEvents,
-} from "react-leaflet";
 
-import styles from "./Map.module.css";
-import { useEffect, useState } from "react";
-import { useCities } from "../contexts/CitiesContext";
-import { useGeolocation } from "../hooks/useGeolocation";
-import { useUrlPosition } from "../hooks/useUrlPosition";
-import Button from "./Button";
-import L from "leaflet";
-import iconUrl from "leaflet/dist/images/marker-icon.png";
-import iconRetinaUrl from "leaflet/dist/images/marker-icon-2x.png";
-import shadowUrl from "leaflet/dist/images/marker-shadow.png";
-import { countries } from "../services/places";
+import { useState,useEffect } from 'react'
+import {useSearchParams, useNavigate } from 'react-router-dom'
 
-L.Icon.Default.mergeOptions({ iconUrl, iconRetinaUrl, shadowUrl });
-delete L.Icon.Default.prototype._getIconUrl;
+import { MapContainer,TileLayer,useMap,Marker,Popup,useMapEvents } from 'react-leaflet'
 
-const landStyle = {
-  color: "#9fb3a8",
-  weight: 0.8,
-  fillColor: "#e6efe4",
-  fillOpacity: 1,
-};
+import { useCities } from '../contexts/CitiesContext'
+import { useGeolocation } from '../hooks/useGeoLocation.jsx'
+import useUrlPosition from '../hooks/useUrlPosition.jsx'
 
-function Map() {
-  const { cities } = useCities();
-  const [mapPosition, setMapPosition] = useState([40, 0]);
-  const {
-    isLoading: isLoadingPosition,
-    position: geolocationPosition,
-    getPosition,
-  } = useGeolocation();
-  const [mapLat, mapLng] = useUrlPosition();
+import Button from './Button.jsx'
+import styles from './Map.module.css'
 
-  useEffect(
-    function () {
-      if (mapLat && mapLng) setMapPosition([mapLat, mapLng]);
-    },
-    [mapLat, mapLng]
-  );
+function Map(){
+const navigate=useNavigate()
+const {cities}=useCities()
 
-  useEffect(
-    function () {
-      if (geolocationPosition)
-        setMapPosition([geolocationPosition.lat, geolocationPosition.lng]);
-    },
-    [geolocationPosition]
-  );
+const [mapPosition, setMapPosition]= useState([40, 0])
 
-  return (
-    <div className={styles.mapContainer}>
-      {!geolocationPosition && (
-        <Button type="position" onClick={getPosition}>
-          {isLoadingPosition ? "Loading..." : "Use your position"}
-        </Button>
-      )}
+const [searchParams] = useSearchParams();
+const { isLoading: isLoadingPosition, position:geoLocationPosition,getPosition } = useGeolocation();
 
-      <MapContainer
-        center={mapPosition}
-        zoom={4}
-        minZoom={2}
-        maxZoom={8}
-        scrollWheelZoom={true}
-        className={styles.map}
-      >
-        <GeoJSON data={countries} style={() => landStyle} />
-        {cities.map((city) => (
-          <Marker
-            position={[city.position.lat, city.position.lng]}
-            key={city.id}
-          >
-            <Popup>
-              <span>{city.emoji}</span> <span>{city.cityName}</span>
-            </Popup>
-          </Marker>
-        ))}
+const [mapLat, mapLng] = useUrlPosition()
 
-        <ChangeCenter position={mapPosition} />
-        <DetectClick />
-      </MapContainer>
-    </div>
-  );
+
+
+useEffect(function(){
+  if(mapLat && mapLng) setMapPosition([mapLat, mapLng])}, [mapLat, mapLng])
+
+    useEffect(function(){
+      if(geoLocationPosition){
+        setMapPosition([geoLocationPosition.lat, geoLocationPosition.lng])
+      }
+    }, [geoLocationPosition])
+
+    return (
+      <div className={styles.mapContainer}>
+{   !geoLocationPosition &&( <Button type='position' onClick={getPosition}>{isLoadingPosition ? "Loading..." : "Use My Location"}</Button>)
+}  <MapContainer className={styles.mapContainer} center={mapPosition} zoom={8} scrollWheelZoom={true}>
+    <TileLayer
+      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+    />
+   {cities.map((city) => (
+     <Marker position={[city.position.lat, city.position.lng]} key={city.id}>
+      <Popup>
+      <span>  {city.emoji}</span>  <span>  {city.cityName}</span>
+        </Popup>
+    </Marker>
+  ))}
+    <ChangeCenter position={mapPosition} />
+    <DetectClick />
+  </MapContainer></div>
+    )
 }
 
-function ChangeCenter({ position }) {
-  const map = useMap();
-  map.setView(position);
+function ChangeCenter({position}){
+ const map=useMap()
+  map.setView(position)
+  return null
+}
+
+function DetectClick(){
+  const navigate = useNavigate();
+  useMapEvents({
+    click: (e) => {
+      if (e && e.latlng) {
+        navigate(`form?lat=${e.latlng.lat}&lng=${e.latlng.lng}`);
+      }
+    }
+  });
   return null;
 }
 
-function DetectClick() {
-  const navigate = useNavigate();
-
-  useMapEvents({
-    click: (e) => navigate(`form?lat=${e.latlng.lat}&lng=${e.latlng.lng}`),
-  });
-}
 
 export default Map;

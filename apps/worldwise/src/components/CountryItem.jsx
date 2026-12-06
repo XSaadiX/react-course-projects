@@ -1,10 +1,10 @@
 import styles from "./CountryItem.module.css";
 
-function CountryItem({ country }) {
+function CountryItem({ Country,key }) {
   return (
     <li className={styles.countryItem}>
-      <span>{country.emoji}</span>
-      <span>{country.country}</span>
+      <span>{Country.emoji}</span>
+      <span>{Country.country}</span>
     </li>
   );
 }

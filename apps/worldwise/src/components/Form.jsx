@@ -1,19 +1,19 @@
 // "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=0&longitude=0"
 
-import { useEffect, useState } from "react";
-import DatePicker from "react-datepicker";
+import { useState, useEffect } from "react";
+import {useNavigate} from 'react-router-dom'
+import { useCities } from "../contexts/CitiesContext.jsx";
+
+import useUrlPosition from "../hooks/useUrlPosition.jsx";
+import Button from './Button'
+import BackButton from './BackButton'
+import styles from "./Form.module.css";
+import Message from './Message.jsx'
+import Spinner from './Spinner.jsx'
+
+import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css";
 
-import Button from "./Button";
-import BackButton from "./BackButton";
-
-import styles from "./Form.module.css";
-import { useUrlPosition } from "../hooks/useUrlPosition";
-import Message from "./Message";
-import Spinner from "./Spinner";
-import { useCities } from "../contexts/CitiesContext";
-import { useNavigate } from "react-router-dom";
-import { reverseGeocode } from "../services/places";
 
 export function convertToEmoji(countryCode) {
   const codePoints = countryCode
@@ -26,80 +26,73 @@ export function convertToEmoji(countryCode) {
 const BASE_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client";
 
 function Form() {
-  const [lat, lng] = useUrlPosition();
-  const { createCity, isLoading } = useCities();
   const navigate = useNavigate();
-
-  const [isLoadingGeocoding, setIsLoadingGeocoding] = useState(false);
+  const [mapLat, mapLng] = useUrlPosition()
+  const {createCity,isLoading}=useCities();
   const [cityName, setCityName] = useState("");
+  const [isLoadingGeocoding,setIsLoadingGeocoding]=useState(false);
   const [country, setCountry] = useState("");
   const [date, setDate] = useState(new Date());
   const [notes, setNotes] = useState("");
+
   const [emoji, setEmoji] = useState("");
-  const [geocodingError, setGeocodingError] = useState("");
+  const [geoCodingError, setGeocodingError] = useState("");
 
-  useEffect(
-    function () {
-      if (!lat && !lng) return;
+  useEffect(function(){
+    if(!mapLat || !mapLng) return;
 
-      async function fetchCityData() {
-        try {
-          setIsLoadingGeocoding(true);
-          setGeocodingError("");
-
-          const data = await reverseGeocode(lat, lng);
-
-          if (!data)
-            throw new Error(
-              "That doesn't seem to be a city. Click somewhere else 😉"
-            );
-
-          setCityName(data.city);
-          setCountry(data.countryName);
-          setEmoji(data.emoji);
-        } catch (err) {
-          setGeocodingError(err.message);
-        } finally {
-          setIsLoadingGeocoding(false);
-        }
+    async function fetchCityData(){
+      try{
+        setIsLoadingGeocoding(true);
+        setGeocodingError("");
+        const res =await fetch( `${BASE_URL}?latitude=${mapLat}&longitude=${mapLng}` );
+        const data=await res.json();
+        if(!data.countryCode) throw new Error ("Could not get country data for this location, Click somewhere else on the map")
+        data?.city && setCityName(data.city || data.locality || "");
+        setCountry(data.countryName || "");
+        setEmoji(convertToEmoji(data.countryCode));
+      }catch(err){
+        console.error(err)
+        setGeocodingError(err.message)
+      }finally{
+        setIsLoadingGeocoding(false);
       }
-      fetchCityData();
-    },
-    [lat, lng]
-  );
+    }
+    fetchCityData();
+  },[mapLat , mapLng]);
 
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (!cityName || !date) return;
+    if(!cityName || !date) return alert("City name & date is required");
 
-    const newCity = {
+    const newCity={
       cityName,
       country,
       emoji,
-      date,
+      date: date.toISOString(),
       notes,
-      position: { lat, lng },
-    };
+      position: { lat: mapLat, lng: mapLng }
+    }
 
     await createCity(newCity);
-    navigate("/app/cities");
+    navigate('/app/cities');
   }
 
-  if (isLoadingGeocoding) return <Spinner />;
+  if(isLoadingGeocoding) return <Spinner/>
 
-  if (!lat && !lng)
-    return <Message message="Start by clicking somewhere on the map" />;
+  if(!mapLat || !mapLng) return <Message message="Start by clicking somewhere on the map"/>
+  
+  if(geoCodingError) return <Message message={geoCodingError} />
 
-  if (geocodingError) return <Message message={geocodingError} />;
+
 
   return (
-    <form
-      className={`${styles.form} ${isLoading ? styles.loading : ""}`}
-      onSubmit={handleSubmit}
-    >
+    <form className={`${styles.form} ${isLoading ? styles.loading : ""}`} onSubmit={handleSubmit}>
       <div className={styles.row}>
         <label htmlFor="cityName">City name</label>
+
+        
         <input
           id="cityName"
           onChange={(e) => setCityName(e.target.value)}
@@ -108,16 +101,11 @@ function Form() {
         <span className={styles.flag}>{emoji}</span>
       </div>
 
-      <div className={styles.row}>
-        <label htmlFor="date">When did you go to {cityName}?</label>
+        <label htmlFor="date">Date</label>
 
-        <DatePicker
-          id="date"
-          onChange={(date) => setDate(date)}
-          selected={date}
-          dateFormat="dd/MM/yyyy"
-        />
-      </div>
+        <DatePicker id="date" onChange={(date)=>setDate(date)} selected={date} dateFormat="dd/MM/yyy"/>
+
+ 
 
       <div className={styles.row}>
         <label htmlFor="notes">Notes about your trip to {cityName}</label>
@@ -129,8 +117,9 @@ function Form() {
       </div>
 
       <div className={styles.buttons}>
-        <Button type="primary">Add</Button>
+        <Button type='primary'> Add</Button>
         <BackButton />
+
       </div>
     </form>
   );

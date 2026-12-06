@@ -3,11 +3,11 @@ import StarRating from "./StarRating";
 import { useKey } from "./useKey";
 import { useLocalStorageState } from "./useLocalStorageState";
 import { useMovies } from "./useMovies";
-import { getMovie } from "./catalog";
 
 const average = (arr) =>
   arr.reduce((acc, cur, i, arr) => acc + cur / arr.length, 0);
 
+const KEY = "2b6b0403";
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -73,12 +73,12 @@ export default function App() {
 }
 
 function Loader() {
-  return <p className="loader">Loading...</p>;
+  return <p className='loader'>Loading...</p>;
 }
 
 function ErrorMessage({ message }) {
   return (
-    <p className="error">
+    <p className='error'>
       <span>⛔️</span> {message}
     </p>
   );
@@ -86,7 +86,7 @@ function ErrorMessage({ message }) {
 
 function NavBar({ children }) {
   return (
-    <nav className="nav-bar">
+    <nav className='nav-bar'>
       <Logo />
       {children}
     </nav>
@@ -95,8 +95,8 @@ function NavBar({ children }) {
 
 function Logo() {
   return (
-    <div className="logo">
-      <span role="img">🍿</span>
+    <div className='logo'>
+      <span role='img'>🍿</span>
       <h1>usePopcorn</h1>
       <small className="by">by Saadi</small>
     </div>
@@ -114,9 +114,9 @@ function Search({ query, setQuery }) {
 
   return (
     <input
-      className="search"
-      type="text"
-      placeholder="Search movies..."
+      className='search'
+      type='text'
+      placeholder='Search movies...'
       value={query}
       onChange={(e) => setQuery(e.target.value)}
       ref={inputEl}
@@ -126,22 +126,22 @@ function Search({ query, setQuery }) {
 
 function NumResults({ movies }) {
   return (
-    <p className="num-results">
+    <p className='num-results'>
       Found <strong>{movies.length}</strong> results
     </p>
   );
 }
 
 function Main({ children }) {
-  return <main className="main">{children}</main>;
+  return <main className='main'>{children}</main>;
 }
 
 function Box({ children }) {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className="box">
-      <button className="btn-toggle" onClick={() => setIsOpen((open) => !open)}>
+    <div className='box'>
+      <button className='btn-toggle' onClick={() => setIsOpen((open) => !open)}>
         {isOpen ? "–" : "+"}
       </button>
 
@@ -150,34 +150,9 @@ function Box({ children }) {
   );
 }
 
-/*
-function WatchedBox() {
-  const [watched, setWatched] = useState(tempWatchedData);
-  const [isOpen2, setIsOpen2] = useState(true);
-
-  return (
-    <div className="box">
-      <button
-        className="btn-toggle"
-        onClick={() => setIsOpen2((open) => !open)}
-      >
-        {isOpen2 ? "–" : "+"}
-      </button>
-
-      {isOpen2 && (
-        <>
-          <WatchedSummary watched={watched} />
-          <WatchedMoviesList watched={watched} />
-        </>
-      )}
-    </div>
-  );
-}
-*/
-
 function MovieList({ movies, onSelectMovie }) {
   return (
-    <ul className="list list-movies">
+    <ul className='list list-movies'>
       {movies?.map((movie) => (
         <Movie movie={movie} key={movie.imdbID} onSelectMovie={onSelectMovie} />
       ))}
@@ -232,22 +207,8 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
     Genre: genre,
   } = movie;
 
-  // if (imdbRating > 8) return <p>Greatest ever!</p>;
-  // if (imdbRating > 8) [isTop, setIsTop] = useState(true);
-
-  // const [isTop, setIsTop] = useState(imdbRating > 8);
-  // console.log(isTop);
-  // useEffect(
-  //   function () {
-  //     setIsTop(imdbRating > 8);
-  //   },
-  //   [imdbRating]
-  // );
-
   const isTop = imdbRating > 8;
   console.log(isTop);
-
-  // const [avgRating, setAvgRating] = useState(0);
 
   function handleAdd() {
     const newWatchedMovie = {
@@ -274,7 +235,10 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
     function () {
       async function getMovieDetails() {
         setIsLoading(true);
-        const data = await getMovie(selectedId);
+        const res = await fetch(
+          `https://www.omdbapi.com/?apikey=${KEY}&i=${selectedId}`
+        );
+        const data = await res.json();
         setMovie(data);
         setIsLoading(false);
       }
@@ -297,17 +261,17 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
   );
 
   return (
-    <div className="details">
+    <div className='details'>
       {isLoading ? (
         <Loader />
       ) : (
         <>
           <header>
-            <button className="btn-back" onClick={onCloseMovie}>
+            <button className='btn-back' onClick={onCloseMovie}>
               &larr;
             </button>
             <img src={poster} alt={`Poster of ${movie} movie`} />
-            <div className="details-overview">
+            <div className='details-overview'>
               <h2>{title}</h2>
               <p>
                 {released} &bull; {runtime}
@@ -323,7 +287,7 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
           {/* <p>{avgRating}</p> */}
 
           <section>
-            <div className="rating">
+            <div className='rating'>
               {!isWatched ? (
                 <>
                   <StarRating
@@ -332,7 +296,7 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
                     onSetRating={setUserRating}
                   />
                   {userRating > 0 && (
-                    <button className="btn-add" onClick={handleAdd}>
+                    <button className='btn-add' onClick={handleAdd}>
                       + Add to list
                     </button>
                   )}
@@ -361,7 +325,7 @@ function WatchedSummary({ watched }) {
   const avgRuntime = average(watched.map((movie) => movie.runtime));
 
   return (
-    <div className="summary">
+    <div className='summary'>
       <h2>Movies you watched</h2>
       <div>
         <p>
@@ -378,7 +342,7 @@ function WatchedSummary({ watched }) {
         </p>
         <p>
           <span>⏳</span>
-          <span>{Math.round(avgRuntime)} min</span>
+          <span>{avgRuntime} min</span>
         </p>
       </div>
     </div>
@@ -386,28 +350,27 @@ function WatchedSummary({ watched }) {
 }
 
 function WatchedMoviesList({ watched, onDeleteWatched }) {
+  // My addition: sort the watched list
   const [sortBy, setSortBy] = useState("added");
-  let list = watched;
-  if (sortBy === "user") list = [...watched].sort((a, b) => b.userRating - a.userRating);
-  if (sortBy === "imdb") list = [...watched].sort((a, b) => b.imdbRating - a.imdbRating);
-  if (sortBy === "runtime") list = [...watched].sort((a, b) => a.runtime - b.runtime);
-  if (!watched.length)
-    return <p className="empty">Pick a movie on the left, rate it, and it lands here. Your list is saved in this browser.</p>;
+  const sorted =
+    sortBy === "mine"
+      ? [...watched].sort((a, b) => b.userRating - a.userRating)
+      : sortBy === "imdb"
+      ? [...watched].sort((a, b) => b.imdbRating - a.imdbRating)
+      : watched;
   return (
     <>
-    <div className="sortbar">
-      <label>
-        Sort{" "}
+    {watched.length > 1 && (
+      <div className="sortbar">
         <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
           <option value="added">Recently added</option>
-          <option value="user">My rating</option>
+          <option value="mine">My rating</option>
           <option value="imdb">IMDb rating</option>
-          <option value="runtime">Shortest first</option>
         </select>
-      </label>
-    </div>
-    <ul className="list">
-      {list.map((movie) => (
+      </div>
+    )}
+    <ul className='list'>
+      {sorted.map((movie) => (
         <WatchedMovie
           movie={movie}
           key={movie.imdbID}
@@ -439,9 +402,8 @@ function WatchedMovie({ movie, onDeleteWatched }) {
         </p>
 
         <button
-          className="btn-delete"
-          onClick={() => onDeleteWatched(movie.imdbID)}
-        >
+          className='btn-delete'
+          onClick={() => onDeleteWatched(movie.imdbID)}>
           X
         </button>
       </div>

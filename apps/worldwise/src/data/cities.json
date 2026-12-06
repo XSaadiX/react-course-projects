@@ -1,0 +1,124 @@
+{
+  "cities": [
+    {
+      "cityName": "Lisbon",
+      "country": "Portugal",
+      "emoji": "🇵🇹",
+      "date": "2027-10-31T15:59:59.138Z",
+      "notes": "My favorite city so far!",
+      "position": {
+        "lat": 38.727881642324164,
+        "lng": -9.140900099907554
+      },
+      "id": 73930385
+    },
+    {
+      "cityName": "Berlin",
+      "country": "Germany",
+      "emoji": "🇩🇪",
+      "date": "2027-02-12T09:24:11.863Z",
+      "notes": "Amazing 😃",
+      "position": {
+        "lat": 52.53586782505711,
+        "lng": 13.376933665713324
+      },
+      "id": 98443197
+    },
+    {
+      "cityName": "Zaragoza",
+      "country": "Spain",
+      "emoji": "🇪🇸",
+      "date": "2025-12-03T11:49:03.654Z",
+      "notes": "aaa",
+      "position": {
+        "lat": "41.647962784675954",
+        "lng": "-0.7736884453603079"
+      },
+      "id": 98443198
+    },
+    {
+      "cityName": "San Martin de la Vega",
+      "country": "Spain",
+      "emoji": "🇪🇸",
+      "date": "2025-12-03T11:49:14.093Z",
+      "notes": "",
+      "position": {
+        "lat": "40.258372177664626",
+        "lng": "-3.5780476583744063"
+      },
+      "id": 98443199
+    },
+    {
+      "cityName": "Jeddah",
+      "country": "Saudi Arabia",
+      "emoji": "🇸🇦",
+      "date": "2025-12-03T11:50:32.439Z",
+      "notes": "",
+      "position": {
+        "lat": "21.492287357795323",
+        "lng": "39.180895127840735"
+      },
+      "id": 98443200
+    },
+    {
+      "cityName": "Makkah",
+      "country": "Saudi Arabia",
+      "emoji": "🇸🇦",
+      "date": "2025-12-03T11:50:37.301Z",
+      "notes": "",
+      "position": {
+        "lat": "21.296966834905056",
+        "lng": "39.96055411125512"
+      },
+      "id": 98443201
+    },
+    {
+      "cityName": "Madinah",
+      "country": "Saudi Arabia",
+      "emoji": "🇸🇦",
+      "date": "2025-12-03T11:50:40.866Z",
+      "notes": "",
+      "position": {
+        "lat": "24.365915162189477",
+        "lng": "39.65219753117564"
+      },
+      "id": 98443202
+    },
+    {
+      "cityName": "Gaza",
+      "country": "Palestine, State of",
+      "emoji": "🇵🇸",
+      "date": "2025-12-03T11:51:03.247Z",
+      "notes": "",
+      "position": {
+        "lat": "31.5023154850929",
+        "lng": "34.415489636174215"
+      },
+      "id": 98443203
+    },
+    {
+      "cityName": "Jerusalem",
+      "country": "Israel",
+      "emoji": "🇮🇱",
+      "date": "2025-12-03T11:51:14.554Z",
+      "notes": "",
+      "position": {
+        "lat": "31.774652429165226",
+        "lng": "35.232074148877"
+      },
+      "id": 98443204
+    },
+    {
+      "cityName": "Cairo",
+      "country": "Egypt",
+      "emoji": "🇪🇬",
+      "date": "2025-12-03T11:56:43.751Z",
+      "notes": "",
+      "position": {
+        "lat": "30.038245027794353",
+        "lng": "31.466964835783497"
+      },
+      "id": 98443205
+    }
+  ]
+}

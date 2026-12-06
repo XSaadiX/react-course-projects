@@ -1,300 +1,109 @@
 import { useEffect, useState } from "react";
-
-const COLORS = ["#ff922b", "#087ea4", "#e64980", "#2f9e44", "#7048e8", "#f59f00"];
-function avatar(name, id) {
-  const n = String(id).split("").reduce((a, c) => a + c.charCodeAt(0), 0);
-  const bg = COLORS[n % COLORS.length];
-  const ini = name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="48" fill="${bg}"/><text x="48" y="60" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">${ini}</text></svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-const CURRENCIES = { EGP: "E£", AED: "AED ", USD: "$", EUR: "€" };
-const KEY = "eat-n-split-v2";
-function load() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
-  return null;
-}
+import FriendList from "./FriendList";
+import AddFriendForm from "./AddFriendForm";
+import BillSplitForm from "./BillSplitForm";
+import ActionButton from "./ActionButton"; // Corrected import
 
 const initialFriends = [
   {
     id: 118836,
-    name: "Omar",
-    balance: -70,
+    name: "Clark",
+    image: "https://i.pravatar.cc/48?u=118836",
+    balance: -7,
   },
   {
     id: 933372,
-    name: "Lina",
-    balance: 200,
+    name: "Sarah",
+    image: "https://i.pravatar.cc/48?u=933372",
+    balance: 20,
   },
   {
     id: 499476,
-    name: "Karim",
+    name: "Anthony",
+    image: "https://i.pravatar.cc/48?u=499476",
     balance: 0,
   },
 ];
 
-function Button({ children, onClick }) {
-  return (
-    <button className="button" onClick={onClick}>
-      {children}
-    </button>
-  );
-}
-
 export default function App() {
-  const saved = load();
-  const [friends, setFriends] = useState(saved?.friends || initialFriends);
-  const [currency, setCurrency] = useState(saved?.currency || "EGP");
-  const [history, setHistory] = useState(saved?.history || []);
-
+  // My addition: friends and balances survive a reload
+  const [friendList, setFriendList] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("eat-n-split-friends")) || initialFriends;
+    } catch (e) {
+      return initialFriends;
+    }
+  });
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ friends, currency, history }));
+      localStorage.setItem("eat-n-split-friends", JSON.stringify(friendList));
     } catch (e) {}
-  }, [friends, currency, history]);
+  }, [friendList]);
+  const net = friendList.reduce((sum, f) => sum + f.balance, 0);
+  const [isAddFriendVisible, setIsAddFriendVisible] = useState(false);
+  const [selectedFriendForBillSplit, setSelectedFriendForBillSplit] =
+    useState(null);
 
-  const sym = CURRENCIES[currency];
-  const [showAddFriend, setShowAddFriend] = useState(false);
-  const [selectedFriend, setSelectedFriend] = useState(null);
-
-  function handleShowAddFriend() {
-    setShowAddFriend((show) => !show);
+  function toggleAddFriendForm() {
+    setIsAddFriendVisible((prevState) => !prevState);
+    setSelectedFriendForBillSplit(null);
   }
 
-  function handleAddFriend(friend) {
-    setFriends((friends) => [...friends, friend]);
-    setShowAddFriend(false);
+  function addNewFriend(newFriend) {
+    setFriendList((prevList) => [...prevList, newFriend]);
   }
 
-  function handleSelection(friend) {
-    // setSelectedFriend(friend);
-    setSelectedFriend((cur) => (cur?.id === friend.id ? null : friend));
-    setShowAddFriend(false);
+  function handleSelectFriend(friend) {
+    setSelectedFriendForBillSplit((prevSelected) =>
+      prevSelected?.id === friend.id ? null : friend
+    );
+    setIsAddFriendVisible(false);
   }
 
-  function handleSplitBill(value) {
-    setFriends((friends) =>
+  function handleSplitBill(paidByUser, totalBill, payer) {
+    const splitAmount =
+      payer === "user" ? totalBill - paidByUser : paidByUser - totalBill;
+
+    setFriendList((friends) =>
       friends.map((friend) =>
-        friend.id === selectedFriend.id
-          ? { ...friend, balance: friend.balance + value }
+        friend.id === selectedFriendForBillSplit.id
+          ? { ...friend, balance: friend.balance + splitAmount }
           : friend
       )
     );
-    setHistory((h) => [
-      { id: Date.now(), name: selectedFriend.name, value, date: new Date().toLocaleDateString() },
-      ...h,
-    ].slice(0, 8));
 
-    setSelectedFriend(null);
+    setSelectedFriendForBillSplit(null);
   }
-
-  function handleSettle(friend) {
-    setFriends((fs) => fs.map((f) => (f.id === friend.id ? { ...f, balance: 0 } : f)));
-    setHistory((h) => [
-      { id: Date.now(), name: friend.name, value: 0, settled: true, date: new Date().toLocaleDateString() },
-      ...h,
-    ].slice(0, 8));
-  }
-
-  const net = friends.reduce((a, f) => a + f.balance, 0);
 
   return (
     <>
-    <header className="top">
+    <header className='saadi-top'>
       <h1>Eat-'N-Split</h1>
-      <p>Saadi's bill splitter · net {net >= 0 ? "owed to you" : "you owe"} <b>{sym}{Math.abs(net)}</b></p>
-      <div className="cur">
-        <span>Currency</span>
-        <select aria-label="Currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
-          {Object.keys(CURRENCIES).map((c) => <option key={c}>{c}</option>)}
-        </select>
-      </div>
+      <p>
+        Saadi's bill splitter · overall {net >= 0 ? "you're owed" : "you owe"}{" "}
+        <strong>{Math.abs(net)}€</strong>
+      </p>
     </header>
-    <div className="app">
-      <div className="sidebar">
-        <FriendsList
-          friends={friends}
-          selectedFriend={selectedFriend}
-          onSelection={handleSelection}
-          onSettle={handleSettle}
-          sym={sym}
+    <div className='app'>
+      <div className='sidebar'>
+        <FriendList
+          friends={friendList}
+          onFriendSelect={handleSelectFriend}
+          activeFriend={selectedFriendForBillSplit}
         />
-
-        {showAddFriend && <FormAddFriend onAddFriend={handleAddFriend} />}
-
-        <Button onClick={handleShowAddFriend}>
-          {showAddFriend ? "Close" : "Add friend"}
-        </Button>
+        {isAddFriendVisible && <AddFriendForm onAddFriend={addNewFriend} />}
+        <ActionButton onClick={toggleAddFriendForm}>
+          {!isAddFriendVisible ? "Add Friend" : "Close"}
+        </ActionButton>
       </div>
-
-      {selectedFriend && (
-        <FormSplitBill
-          selectedFriend={selectedFriend}
+      {selectedFriendForBillSplit && (
+        <BillSplitForm
+          friend={selectedFriendForBillSplit}
           onSplitBill={handleSplitBill}
-          key={selectedFriend.id}
-          sym={sym}
+          key={selectedFriendForBillSplit.id}
         />
       )}
     </div>
-    {history.length > 0 && (
-      <section className="history">
-        <h2>Recent activity</h2>
-        <ul>
-          {history.map((h) => (
-            <li key={h.id}>
-              <span>{h.date}</span>
-              <span>
-                {h.settled
-                  ? `Settled up with ${h.name}`
-                  : h.value > 0
-                  ? `${h.name} owes you ${sym}${h.value}`
-                  : `You owe ${h.name} ${sym}${Math.abs(h.value)}`}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
     </>
-  );
-}
-
-function FriendsList({ friends, onSelection, selectedFriend, onSettle, sym }) {
-  return (
-    <ul>
-      {friends.map((friend) => (
-        <Friend
-          friend={friend}
-          key={friend.id}
-          selectedFriend={selectedFriend}
-          onSelection={onSelection}
-          onSettle={onSettle}
-          sym={sym}
-        />
-      ))}
-    </ul>
-  );
-}
-
-function Friend({ friend, onSelection, selectedFriend, onSettle, sym }) {
-  const isSelected = selectedFriend?.id === friend.id;
-
-  return (
-    <li className={isSelected ? "selected" : ""}>
-      <img src={avatar(friend.name, friend.id)} alt={friend.name} />
-      <h3>{friend.name}</h3>
-
-      {friend.balance < 0 && (
-        <p className="red">
-          You owe {friend.name} {sym}{Math.abs(friend.balance)}
-        </p>
-      )}
-      {friend.balance > 0 && (
-        <p className="green">
-          {friend.name} owes you {sym}{Math.abs(friend.balance)}
-        </p>
-      )}
-      {friend.balance === 0 && <p>You and {friend.name} are even</p>}
-
-      <div className="btns">
-        {friend.balance !== 0 && (
-          <button className="link" onClick={() => onSettle(friend)}>Settle up</button>
-        )}
-        <Button onClick={() => onSelection(friend)}>
-          {isSelected ? "Close" : "Select"}
-        </Button>
-      </div>
-    </li>
-  );
-}
-
-function FormAddFriend({ onAddFriend }) {
-  const [name, setName] = useState("");
-
-
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    if (!name.trim()) return;
-
-    const id = crypto.randomUUID();
-    const newFriend = {
-      id,
-      name,
-      balance: 0,
-    };
-
-    onAddFriend(newFriend);
-
-    setName("");
-  }
-
-  return (
-    <form className="form-add-friend" onSubmit={handleSubmit}>
-      <label>👫 Friend name</label>
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-
-
-      <Button>Add</Button>
-    </form>
-  );
-}
-
-function FormSplitBill({ selectedFriend, onSplitBill, sym }) {
-  const [bill, setBill] = useState("");
-  const [paidByUser, setPaidByUser] = useState("");
-  const paidByFriend = bill ? bill - paidByUser : "";
-  const [whoIsPaying, setWhoIsPaying] = useState("user");
-
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    if (!bill || !paidByUser) return;
-    onSplitBill(whoIsPaying === "user" ? paidByFriend : -paidByUser);
-  }
-
-  return (
-    <form className="form-split-bill" onSubmit={handleSubmit}>
-      <h2>Split a bill with {selectedFriend.name}</h2>
-
-      <label>💰 Bill value ({sym.trim()})</label>
-      <input
-        type="text"
-        value={bill}
-        onChange={(e) => setBill(Number(e.target.value))}
-      />
-
-      <label>🧍‍♀️ Your expense</label>
-      <input
-        type="text"
-        value={paidByUser}
-        onChange={(e) =>
-          setPaidByUser(
-            Number(e.target.value) > bill ? paidByUser : Number(e.target.value)
-          )
-        }
-      />
-
-      <label>👫 {selectedFriend.name}'s expense</label>
-      <input type="text" disabled value={paidByFriend} />
-
-      <label>🤑 Who is paying the bill</label>
-      <select
-        value={whoIsPaying}
-        onChange={(e) => setWhoIsPaying(e.target.value)}
-      >
-        <option value="user">You</option>
-        <option value="friend">{selectedFriend.name}</option>
-      </select>
-
-      <Button>Split bill</Button>
-    </form>
   );
 }

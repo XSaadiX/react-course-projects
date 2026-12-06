@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
-import { faker } from "@faker-js/faker";
+import { faker } from "@faker-js/faker/locale/en";
 
 function createRandomPost() {
   return {
@@ -10,7 +10,13 @@ function createRandomPost() {
 
 function App() {
   const [posts, setPosts] = useState(() =>
-    Array.from({ length: 30 }, () => createRandomPost())
+    [
+      { title: "Remote state is not app state", body: "Server data lives in React Query or a Server Component. useState is for the UI." },
+      { title: "Derive, don't duplicate", body: "If a value can be computed from props or state, compute it during render." },
+      { title: "Keys reset state", body: "Change a component's key and React remounts it with fresh state." },
+      { title: "Effects are for syncing", body: "Responding to a click? Use the handler. Talking to the outside world? Use an effect." },
+      ...Array.from({ length: 26 }, () => createRandomPost()),
+    ]
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [isFakeDark, setIsFakeDark] = useState(false);
@@ -68,6 +74,7 @@ function App() {
         archiveOptions={archiveOptions}
         onAddPost={handleAddPost}
         setIsFakeDark={setIsFakeDark}
+        show={true}
       />
       <Footer />
     </section>
@@ -78,7 +85,7 @@ function Header({ posts, onClearPosts, searchQuery, setSearchQuery }) {
   return (
     <header>
       <h1>
-        <span>⚛️</span>The Atomic Blog
+        <span>⚛️</span>Saadi's Atomic Blog
       </h1>
       <div>
         <Results posts={posts} />
@@ -166,6 +173,7 @@ function List({ posts }) {
 }
 
 const Archive = memo(function Archive({ archiveOptions, onAddPost }) {
+
   // Here we don't need the setter function. We're only using state to store these posts because the callback function passed into useState (which generates the posts) is only called once, on the initial render. So we use this trick as an optimization technique, because if we just used a regular variable, these posts would be re-created on every render. We could also move the posts outside the components, but I wanted to show you this trick 😉
   const [posts] = useState(() =>
     // 💥 WARNING: This might make your computer slow! Try a smaller `length` first
