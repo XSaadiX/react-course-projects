@@ -26,6 +26,7 @@ Eight apps are built from my own code (the versions I wrote while taking the cou
 | React-Redux Bank | 3 | Redux, Redux Toolkit, thunks | Course code, rebuilt | [Open](https://xsaadix.github.io/react-course-projects/redux-bank/) | [apps/redux-bank](apps/redux-bank) |
 | Fast React Pizza Co. | 4 | Router loaders/actions, RTK, Tailwind | Course code, rebuilt | [Open](https://xsaadix.github.io/react-course-projects/fast-react-pizza/) | [apps/fast-react-pizza](apps/fast-react-pizza) |
 | The Wild Oasis | 4 | React Query, Styled Components, compound components, auth, charts | Course code, rebuilt | [Open](https://xsaadix.github.io/react-course-projects/the-wild-oasis/) | [apps/the-wild-oasis](apps/the-wild-oasis) |
+| The Wild Oasis website (Next.js) | 5 | App Router, Server Actions, middleware, streaming | Course code, rebuilt | [Open](https://the-wild-oasis-saadi.vercel.app/) | [next/the-wild-oasis-website](next/the-wild-oasis-website) |
 
 The three Next.js projects from Part 5 (manual SSR, The Wild Oasis website, the Pages Router project) need a Node server, so they aren't part of this static site.
 
