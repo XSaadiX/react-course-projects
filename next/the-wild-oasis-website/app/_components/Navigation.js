@@ -24,6 +24,16 @@ export default async function Navigation() {
           </Link>
         </li>
         <li>
+          <a
+            href="https://xsaadix.github.io/react-course-projects/the-wild-oasis/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-base border border-primary-700 px-4 py-2 hover:border-accent-500 hover:text-accent-400 transition-colors"
+          >
+            Staff dashboard ↗
+          </a>
+        </li>
+        <li>
           {session?.user?.image ? (
             <Link
               href="/account"

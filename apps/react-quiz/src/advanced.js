@@ -1,4 +1,4 @@
-// Extra round written by Saadi from Parts 3–5 of the course.
+// Extra round of advanced questions on Parts 3–5 of the course.
 const advanced = [
   {
     question: "What does the key prop change when it changes on the same component?",

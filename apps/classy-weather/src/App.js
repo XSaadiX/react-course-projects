@@ -101,9 +101,9 @@ class App extends React.Component {
         />
 
         <button onClick={this.fetchWeather}>Get Weather</button>
-        {/* My addition: quick picks for the GCC markets I work on */}
+        {/* Quick picks: one click loads a city forecast */}
         <div className='quick'>
-          {["Cairo", "Dubai", "Riyadh", "Doha", "Kuwait City", "Muscat", "Manama"].map((c) => (
+          {["London", "New York", "Tokyo", "Dubai", "Paris", "Sydney", "Cairo"].map((c) => (
             <button key={c} onClick={() => this.setState({ location: c })}>
               {c}
             </button>

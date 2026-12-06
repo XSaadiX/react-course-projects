@@ -2,7 +2,7 @@
   "name": "react-course-projects",
   "private": true,
   "version": "1.0.0",
-  "description": "Ultimate React Course projects rebuilt by Saadi Shamallakh",
+  "description": "Ultimate React Course projects with live demos",
   "scripts": {
     "build": "node scripts/build-all.mjs",
     "dev": "echo \"cd apps/<name> && npx vite\""

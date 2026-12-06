@@ -137,7 +137,7 @@ function App() {
 
   useEffect(function () {
     // Hosted version: questions ship with the app instead of json-server,
-    // plus an extra round of 7 questions I wrote on Parts 3-5 of the course.
+    // plus an extra round of 7 advanced questions on Parts 3-5 of the course.
     const t = setTimeout(
       () => dispatch({ type: "dataReceived", payload: [...questionsData.questions, ...advanced] }),
       300

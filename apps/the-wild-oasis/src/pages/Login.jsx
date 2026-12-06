@@ -29,7 +29,13 @@ function Login() {
       <Note>
         Demo login is filled in for you. This hosted version of The Wild Oasis
         keeps its data in your browser, so you can create, edit and delete
-        freely. Rebuilt by Saadi Shamallakh from Jonas Schmedtmann's course.
+        freely.
+      </Note>
+      <Note>
+        Looking for the guest side?{" "}
+        <a href="https://the-wild-oasis-saadi.vercel.app/" style={{ color: "var(--color-brand-600)", fontWeight: 600 }}>
+          Visit the guest website →
+        </a>
       </Note>
     </LoginLayout>
   );

@@ -109,7 +109,7 @@ export async function updateBooking(formData) {
 }
 
 export async function signInAction(formData) {
-  const name = String(formData.get("fullName") || "Saadi Shamallakh").trim().slice(0, 40) || "Guest";
+  const name = String(formData.get("fullName") || "Demo Guest").trim().slice(0, 40) || "Guest";
   const email = `${name.toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.|\.$/g, "") || "guest"}@wildoasis.demo`;
 
   startSession({ name, email, image: avatarFor(name) });

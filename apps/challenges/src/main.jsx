@@ -57,9 +57,9 @@ function Flashcards() {
 
 /* ---------- Accordion (Section 7, exercises 1–2, children prop) ---------- */
 const FAQS = [
-  { title: "Why did this course take 879 days?", text: "It ran alongside two degrees, freelance clients and a full-time job at YallaMotor. Finishing it anyway was the point." },
+  { title: "What does the course cover?", text: "React from the fundamentals to advanced patterns, then full-stack apps with Next.js, across 17 projects." },
   { title: "What was the hardest section?", text: "How React works behind the scenes: render vs commit, the key prop and batching. It is also the most useful in interviews." },
-  { title: "What do I use every day now?", text: "Next.js App Router, Server Components, and thinking about where state should live." },
+  { title: "What gets used most in real projects?", text: "Next.js App Router, Server Components, and thinking about where state should live." },
 ];
 function Accordion() {
   const [cur, setCur] = useState(0);
@@ -188,7 +188,7 @@ const ITEMS = [
   ["text", "Text Expander", "Section 10 · props as a component API", () => (
     <div className="stack">
       <TextExpander>Space travel is the ultimate adventure! Imagine soaring past the stars and exploring new worlds. It's the stuff of dreams and science fiction, but believe it or not, space travel is a real thing.</TextExpander>
-      <TextExpander collapsedWords={8} expandText="Read the whole story" collapseText="Collapse">I started this course in July 2024 with the Pizza Menu and finished it in December 2026 with a full-stack Next.js app. Every project in between is on this page or one click away.</TextExpander>
+      <TextExpander collapsedWords={8} expandText="Read the whole story" collapseText="Collapse">The journey starts with a small Pizza Menu and ends with a full-stack Next.js app with authentication and Server Actions. Every project in between is on this page or one click away.</TextExpander>
     </div>
   )],
   ["star", "Star Rating", "Section 10 · reusable component with props", StarDemo],
@@ -209,7 +209,7 @@ function App() {
     <main>
       <header>
         <h1>React challenges</h1>
-        <p>Seven exercises from Parts 1 and 2 of the Ultimate React Course, rebuilt by Saadi in one place.</p>
+        <p>Seven exercises from Parts 1 and 2 of the Ultimate React Course, together in one place.</p>
       </header>
       <nav className="tabs" role="tablist">
         {ITEMS.map(([id, name]) => (

@@ -12,7 +12,7 @@ import { Stats } from "./Stats";
 
 const KEY = "far-away-items";
 const PRESETS = {
-  "Work trip to Dubai": ["Laptop", "Charger", "Passport", "Smart shirts", "Sunglasses"],
+  "Work trip": ["Laptop", "Charger", "Passport", "Smart shirts", "Sunglasses"],
   "Weekend away": ["Toothbrush", "T-shirts", "Phone charger", "Book"],
   "Beach day": ["Sunscreen", "Towel", "Swimsuit", "Water bottle"],
 };

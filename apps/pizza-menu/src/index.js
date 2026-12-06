@@ -51,9 +51,8 @@ const VEGGIE = ["Focaccia", "Pizza Margherita", "Pizza Spinaci", "Pizza Funghi"]
 const OPEN_HOUR = 12;
 const CLOSE_HOUR = 23;
 
-function cairoNow() {
+function localNow() {
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Cairo",
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
@@ -101,7 +100,7 @@ function Header() {
   return (
     <header className="header">
       <h1>Saadi's Pizza Co.</h1>
-      <p className="tagline">Stone oven · Cairo edition</p>
+      <p className="tagline">Stone oven · Fresh every day</p>
     </header>
   );
 }
@@ -201,9 +200,9 @@ function Pizza({ pizzaObj, qty, onAdd, onRemove }) {
 }
 
 function Footer({ order, onClear }) {
-  const [now, setNow] = React.useState(cairoNow());
+  const [now, setNow] = React.useState(localNow());
   React.useEffect(() => {
-    const id = setInterval(() => setNow(cairoNow()), 30000);
+    const id = setInterval(() => setNow(localNow()), 30000);
     return () => clearInterval(id);
   }, []);
 
@@ -218,7 +217,7 @@ function Footer({ order, onClear }) {
   return (
     <footer className="footer">
       <p className="clock">
-        Cairo time {String(now.h).padStart(2, "0")}:
+        Local time {String(now.h).padStart(2, "0")}:
         {String(now.m).padStart(2, "0")} ·{" "}
         {isOpen
           ? minsLeft <= 60

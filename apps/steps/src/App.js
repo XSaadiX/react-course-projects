@@ -2,23 +2,23 @@ import { useEffect, useState } from "react";
 
 const steps = [
   {
-    title: "Finish the Ultimate React Course",
-    detail: "Done on 6 Dec 2026: 505 lectures, 84 hours, 17 projects.",
+    title: "Learn the fundamentals",
+    detail: "Components, props, state, events and forms: thinking in React.",
     done: true,
   },
   {
-    title: "Put React to work at YallaMotor",
-    detail: "Next.js App Router, SEO and Core Web Vitals on 7 GCC country sites.",
+    title: "Master state and effects",
+    detail: "useEffect, custom hooks, useReducer, Context and Redux Toolkit.",
     done: true,
   },
   {
-    title: "Ship Trading Edge",
-    detail: "A B2B SaaS for prop firms, built with the patterns from Part 4.",
-    done: false,
+    title: "Build professional apps",
+    detail: "React Router data loading, React Query, Styled Components and auth.",
+    done: true,
   },
   {
-    title: "Land an EU/UK engineering role",
-    detail: "Full-stack: React + Spring Boot + AWS, around graduation in 2028.",
+    title: "Go full-stack with Next.js",
+    detail: "App Router, Server Components, Server Actions, caching and deployment.",
     done: false,
   },
 ];
@@ -26,7 +26,7 @@ const steps = [
 export default function App() {
   return (
     <div>
-      <h1 className="page-title">Saadi's roadmap</h1>
+      <h1 className="page-title">React learning roadmap</h1>
       <Steps />
     </div>
   );

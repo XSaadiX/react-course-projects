@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saadi's React Projects</title>
-<meta name="description" content="17 projects from Jonas Schmedtmann's Ultimate React Course, rebuilt and personalized by Saadi Shamallakh. 14 live demos.">
+<meta name="description" content="17 projects from Jonas Schmedtmann's Ultimate React Course, with live demos. 15 of them run in the browser.">
 <meta name="author" content="Saadi Shamallakh">
 <link rel="canonical" href="https://xsaadix.github.io/react-course-projects/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saadi's React Projects">
 <meta property="og:title" content="Saadi's React Projects: 17 apps from the Ultimate React Course">
-<meta property="og:description" content="Live demos of every course project, rebuilt and personalized: The Wild Oasis, WorldWise, Fast React Pizza, usePopcorn and more.">
+<meta property="og:description" content="Live demos of the course projects: The Wild Oasis, WorldWise, Fast React Pizza, usePopcorn and more.">
 <meta property="og:url" content="https://xsaadix.github.io/react-course-projects/">
 <meta property="og:image" content="https://xsaadix.github.io/react-course-projects/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Saadi's React Projects">
-<meta name="twitter:description" content="17 apps from the Ultimate React Course, rebuilt and personalized. 14 live demos.">
+<meta name="twitter:description" content="17 apps from the Ultimate React Course. 15 live demos.">
 <meta name="twitter:image" content="https://xsaadix.github.io/react-course-projects/preview.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,12 +60,12 @@ a{color:var(--cy)}
 <header class="band top">
   <div class="wrap">
     <div>
-      <h1>17 React projects, 14 live</h1>
-      <p>Every project from Jonas Schmedtmann's Ultimate React Course, personalized and hosted by Saadi Shamallakh. Eight are built from my own code; the rest are rebuilt from the course's final code where my copy was unfinished. Each card says which, and what I changed.</p>
+      <h1>17 React projects, 15 live</h1>
+      <p>Every project from Jonas Schmedtmann's Ultimate React Course, from a first pizza menu to a full-stack Next.js app. Each one runs live with no back end to set up, and each card lists the React ideas it shows.</p>
       <div class="filters" id="filters"></div>
     </div>
     <div class="nums">
-      <div><b>8</b><span>from my own code</span></div>
+      <div><b>15</b><span>live demos</span></div>
       <div><b>17</b><span>course projects</span></div>
       <div><b>84 h</b><span>of course</span></div>
     </div>
@@ -107,9 +107,9 @@ a{color:var(--cy)}
 </style>
 <footer class="band foot">
   <div class="wrap">
-    <div><h2>How these are hosted</h2><p>Each app is a static build on GitHub Pages, with source in <a href="https://github.com/XSaadiX/react-course-projects">XSaadiX/react-course-projects</a>. Where the course used a live back end (Supabase, OMDb, json-server, weather and FX APIs), I replaced it with built-in data stored in your browser, so every demo works without a server.</p></div>
-    <div><h2>Credit</h2><p>Projects, designs and sample data come from <a href="https://www.udemy.com/course/the-ultimate-react-course/">The Ultimate React Course</a> by Jonas Schmedtmann. The rebuilds, offline back ends and added features are mine.</p></div>
-    <div><h2>More</h2><p><a href="https://github.com/XSaadiX">GitHub</a> · <a href="https://www.linkedin.com/in/saadi-shamallakh/">LinkedIn</a> · <a href="https://ude.my/UC-235278bc-8295-422a-8760-4842c8a73117">Certificate</a></p></div>
+    <div><h2>How these are hosted</h2><p>Each app is a static build on GitHub Pages, with source in <a href="https://github.com/XSaadiX/react-course-projects">XSaadiX/react-course-projects</a>. The Next.js site runs on Vercel. Where a project needed a back end (Supabase, json-server, FX APIs), it uses built-in data stored in your browser instead, so every demo works without setup.</p></div>
+    <div><h2>Credit</h2><p>Projects, designs and sample data come from <a href="https://www.udemy.com/course/the-ultimate-react-course/">The Ultimate React Course</a> by Jonas Schmedtmann. The hosting setup, offline data layers and extra features were added for these demos.</p></div>
+    <div><h2>More</h2><p><a href="https://github.com/XSaadiX">GitHub</a> · <a href="https://www.linkedin.com/in/saadi-shamallakh/">LinkedIn</a></p></div>
   </div>
 </footer>
 
@@ -117,22 +117,22 @@ a{color:var(--cy)}
 {
 const PARTS = {1:['Part 1','Fundamentals','var(--p1)'],2:['Part 2','Intermediate','var(--p2)'],3:['Part 3','Advanced + Redux','var(--p3)'],4:['Part 4','Professional','var(--p4)'],5:['Part 5','Next.js','var(--p5)']};
 const P = [
-  [1,'Saadi\'s Pizza Co.','https://xsaadix.github.io/react-course-projects/pizza-menu/',['Components','Props','JSX','Lists'],'Filters (vegetarian, available), price sorting, a live order tally, and opening hours on Cairo time.',false],
-  [1,'Roadmap Steps','https://xsaadix.github.io/react-course-projects/steps/',['useState','Events','children prop'],'Turned the 3-step demo into my real roadmap, with a progress bar, clickable steps and arrow-key navigation.',false],
-  [1,'Far Away trip packer','https://xsaadix.github.io/react-course-projects/far-away/',['Controlled forms','Lifting state','Derived state'],'My own build of the travel list. I added a list that saves itself and one-click packing presets.',true],
-  [1,'Eat-\'N-Split','https://xsaadix.github.io/react-course-projects/eat-n-split/',['State management','Child-to-parent','Forms'],'My own version, split into separate components. I added saved balances and an overall-balance header.',true],
+  [1,'Saadi\'s Pizza Co.','https://xsaadix.github.io/react-course-projects/pizza-menu/',['Components','Props','JSX','Lists'],'Filters for vegetarian and available pizzas, price sorting, a live order tally, and an open/closed banner in your local time.',false],
+  [1,'Roadmap Steps','https://xsaadix.github.io/react-course-projects/steps/',['useState','Events','children prop'],'A learning roadmap stepper with a progress bar, clickable steps and arrow-key navigation.',false],
+  [1,'Far Away trip packer','https://xsaadix.github.io/react-course-projects/far-away/',['Controlled forms','Lifting state','Derived state'],'A packing list that saves itself, with one-click presets, sorting and a packed-progress meter.',true],
+  [1,'Eat-\'N-Split','https://xsaadix.github.io/react-course-projects/eat-n-split/',['State management','Child-to-parent','Forms'],'Split bills with friends, with balances that save in the browser and an overall-balance header.',true],
   [2,'React challenges','https://xsaadix.github.io/react-course-projects/challenges/',['Composition','Reusable components','Effects'],'Seven exercises in one tabbed app: Date Counter, Flashcards, Accordion, Tip Calculator, Text Expander, Star Rating and Currency Converter.',false],
-  [2,'usePopcorn','https://xsaadix.github.io/react-course-projects/usepopcorn/',['useEffect','Custom hooks','useRef','Cleanup'],'My own build with live OMDb search. I added a sortable watched list.',true],
-  [2,'Classy Weather','https://xsaadix.github.io/react-course-projects/classy-weather/',['Class components','Lifecycle methods'],'My own class-component version with live Open-Meteo forecasts. I added quick picks for the GCC cities I work on.',true],
-  [3,'The React Quiz','https://xsaadix.github.io/react-course-projects/react-quiz/',['useReducer','Context API','Timers'],'My own useReducer quiz with my own styling. I added 7 advanced questions I wrote and a saved best score.',true],
-  [3,'WorldWise','https://xsaadix.github.io/react-course-projects/worldwise/',['React Router','URL state','Context + reducer','Leaflet','Lazy loading'],'My own build with a live OpenStreetMap map and reverse geocoding. Cities save in the browser instead of json-server.',true],
-  [3,'Atomic Blog','https://xsaadix.github.io/react-course-projects/atomic-blog/',['Context optimization','memo','useMemo','useCallback'],'My own copy at the memoization step, with my course notes as the first posts.',true],
-  [3,'Workout Timer','https://xsaadix.github.io/react-course-projects/workout-timer/',['Performance','useEffect closures'],'My own copy of the performance-challenge app, rebranded.',true],
-  [3,'React-Redux Bank','https://xsaadix.github.io/react-course-projects/redux-bank/',['Redux','Redux Toolkit','Thunks'],'Added EGP and AED deposits, with fixed sample exchange rates in place of the live FX API.',false],
-  [4,'Fast React Pizza Co.','https://xsaadix.github.io/react-course-projects/fast-react-pizza/',['Router loaders + actions','Tailwind','RTK','useFetcher'],'The course\'s real 18-pizza menu with pizzas drawn in code, orders stored locally with delivery estimates, and a recent-orders list on the home page.',false],
-  [4,'The Wild Oasis','https://xsaadix.github.io/react-course-projects/the-wild-oasis/',['React Query','Styled Components','Compound components','Auth','Charts','Dark mode'],'Replaced Supabase with an in-browser database seeded from the course data, covering cabins, bookings, guests, settings, auth and image uploads. The login is filled in and there is a Reset demo data button.',false],
+  [2,'usePopcorn','https://xsaadix.github.io/react-course-projects/usepopcorn/',['useEffect','Custom hooks','useRef','Cleanup'],'Live film search through the OMDb API, star ratings, and a watched list you can sort.',true],
+  [2,'Classy Weather','https://xsaadix.github.io/react-course-projects/classy-weather/',['Class components','Lifecycle methods'],'Live 7-day forecasts from Open-Meteo, built with class components, with one-click city quick picks.',true],
+  [3,'The React Quiz','https://xsaadix.github.io/react-course-projects/react-quiz/',['useReducer','Context API','Timers'],'A timed quiz with a classic and an advanced round, progress tracking and a saved best score.',true],
+  [3,'WorldWise','https://xsaadix.github.io/react-course-projects/worldwise/',['React Router','URL state','Context + reducer','Leaflet','Lazy loading'],'A live OpenStreetMap map: click anywhere to log a city with reverse geocoding. Cities save in the browser.',true],
+  [3,'Atomic Blog','https://xsaadix.github.io/react-course-projects/atomic-blog/',['Context optimization','memo','useMemo','useCallback'],'A blog playground for Context performance work with memo, useMemo and useCallback.',true],
+  [3,'Workout Timer','https://xsaadix.github.io/react-course-projects/workout-timer/',['Performance','useEffect closures'],'A workout timer used for performance fixes and effect-closure bugs.',true],
+  [3,'React-Redux Bank','https://xsaadix.github.io/react-course-projects/redux-bank/',['Redux','Redux Toolkit','Thunks'],'Deposits in several currencies, loans and withdrawals, with fixed sample exchange rates.',false],
+  [4,'Fast React Pizza Co.','https://xsaadix.github.io/react-course-projects/fast-react-pizza/',['Router loaders + actions','Tailwind','RTK','useFetcher'],'An 18-pizza menu with a cart, priority orders, order lookup and delivery estimates. Orders save in the browser.',false],
+  [4,'The Wild Oasis','https://xsaadix.github.io/react-course-projects/the-wild-oasis/',['React Query','Styled Components','Compound components','Auth','Charts','Dark mode'],'Hotel admin dashboard with cabins, bookings, check-in and check-out, charts and dark mode, running on an in-browser database. Demo login is filled in, and there is a Reset demo data button.',false],
   [5,'Next.js intro + manual SSR','',['SSR','Hydration','React Server Components'],'Learning projects about how SSR and RSC work. They need a Node server, so there is no static demo.',false],
-  [5,'The Wild Oasis website','https://the-wild-oasis-saadi.vercel.app/',['App Router','Server Actions','Middleware','Streaming','Caching'],'Swapped NextAuth and Supabase for a demo check-in with a cookie session and per-visitor reservations, so it deploys to Vercel with no secrets. Added a guest dashboard and a Reset demo data button.',false,'https://github.com/XSaadiX/react-course-projects/tree/main/next/the-wild-oasis-website'],
+  [5,'The Wild Oasis website','https://the-wild-oasis-saadi.vercel.app/',['App Router','Server Actions','Middleware','Streaming','Caching'],'Guest site with a demo check-in, per-visitor reservations, Server Actions and route protection. No database or keys needed.',false,'https://github.com/XSaadiX/react-course-projects/tree/main/next/the-wild-oasis-website'],
   [5,'Pages Router project','',['getStaticProps','getServerSideProps','API routes'],'Legacy Next.js routing, kept for comparison with the App Router.',false],
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -141,7 +141,7 @@ let cur = 'all';
 fl.innerHTML = [['all','All 17']].concat(Object.entries(PARTS).map(([k,v]) => [k, v[0]+': '+v[1]])).map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
 function render(){
   const list = P.filter(p => cur==='all' || String(p[0])===cur);
-  grid.innerHTML = list.map(([pt,name,url,skills,changed,own,src]) => { const [pn,pl,c] = PARTS[pt]; return `<article class="card ${url?'':'nolive'}" style="--c:${c}"><div class="stripe"></div><div class="body"><div class="meta"><b>${pn}</b><span>${esc(pl)}</span></div><h3>${esc(name)}</h3><span class="origin ${own?'mine':''}">${own?'Built from my own code':(url?'Rebuilt from the course code':'Course project')}</span><ul class="skills">${skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="changed"><b>${url?'What I changed:':'Note:'}</b> ${esc(changed)}</p><div class="go">${url?`<a href="${url}">Open live demo</a><a class="src" href="${src||'https://github.com/XSaadiX/react-course-projects/tree/main/apps/'+url.split('/').filter(Boolean).pop()}">Source</a>`:`<a href="https://github.com/jonasschmedtmann/ultimate-react-course">Course code</a><span>Server-rendered, no static demo</span>`}</div></div></article>`; }).join('') || '<p class="empty">No projects in this part.</p>';
+  grid.innerHTML = list.map(([pt,name,url,skills,changed,own,src]) => { const [pn,pl,c] = PARTS[pt]; return `<article class="card ${url?'':'nolive'}" style="--c:${c}"><div class="stripe"></div><div class="body"><div class="meta"><b>${pn}</b><span>${esc(pl)}</span></div><h3>${esc(name)}</h3><ul class="skills">${skills.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="changed"><b>${url?'Features:':'Note:'}</b> ${esc(changed)}</p><div class="go">${url?`<a href="${url}">Open live demo</a><a class="src" href="${src||'https://github.com/XSaadiX/react-course-projects/tree/main/apps/'+url.split('/').filter(Boolean).pop()}">Source</a>`:`<a href="https://github.com/jonasschmedtmann/ultimate-react-course">Course code</a><span>Server-rendered, no static demo</span>`}</div></div></article>`; }).join('') || '<p class="empty">No projects in this part.</p>';
 }
 fl.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; cur = b.dataset.k; fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); render(); });
 render();

@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     title: "The Wild Oasis · Saadi's edition",
     description:
-      "Next.js 14 cabin-hotel site from The Ultimate React Course, rebuilt by Saadi to run with no database: demo sign-in, Server Actions and per-visitor reservations.",
+      "Next.js 14 cabin-hotel site from The Ultimate React Course, set up to run with no database: demo sign-in, Server Actions and per-visitor reservations.",
     url: SITE_URL,
     siteName: "The Wild Oasis",
     type: "website",

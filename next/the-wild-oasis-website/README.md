@@ -1,6 +1,6 @@
 # The Wild Oasis · website (Saadi's edition)
 
-The guest-facing Next.js 14 site from Jonas Schmedtmann's *The Ultimate React Course* (Part 5), rebuilt by **Saadi Shamallakh** so it deploys with **zero secrets and no database**.
+The guest-facing Next.js 14 site from Jonas Schmedtmann's *The Ultimate React Course* (Part 5) set up so it deploys with **zero secrets and no database**.
 
 **Live:** https://the-wild-oasis-saadi.vercel.app · **All course projects:** https://xsaadix.github.io/react-course-projects/
 
@@ -17,7 +17,7 @@ The guest-facing Next.js 14 site from Jonas Schmedtmann's *The Ultimate React Co
 
 `data-service.js` keeps **the same function names and return shapes**, so every page, Server Component and Server Action from the course works unchanged. Only the data source moved.
 
-Extra touches: guest dashboard with reservation and night counts, "Reset demo data", Saadi's edition hero line, Open Graph/Twitter share card.
+Extras: guest dashboard with reservation and night counts, "Reset demo data", Open Graph/Twitter share card.
 
 ## Run it
 

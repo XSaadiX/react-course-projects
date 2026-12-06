@@ -3,8 +3,8 @@ const KEY = "worldwise-cities";
 const wait = (ms = 250) => new Promise((r) => setTimeout(r, ms));
 
 const SEED = [
-  { id: 1, cityName: "Cairo", country: "Egypt", emoji: "🇪🇬", date: "2026-12-06T10:00:00.000Z", notes: "Home base.", position: { lat: 30.0444, lng: 31.2357 } },
-  { id: 2, cityName: "Dubai", country: "United Arab Emirates", emoji: "🇦🇪", date: "2026-02-20T10:00:00.000Z", notes: "Where YallaMotor is run from.", position: { lat: 25.2048, lng: 55.2708 } },
+  { id: 1, cityName: "Cairo", country: "Egypt", emoji: "🇪🇬", date: "2026-12-06T10:00:00.000Z", notes: "Pyramids at sunrise, then koshary downtown.", position: { lat: 30.0444, lng: 31.2357 } },
+  { id: 2, cityName: "Dubai", country: "United Arab Emirates", emoji: "🇦🇪", date: "2026-02-20T10:00:00.000Z", notes: "Old Dubai souks and the creek by abra.", position: { lat: 25.2048, lng: 55.2708 } },
   { id: 3, cityName: "Lisbon", country: "Portugal", emoji: "🇵🇹", date: "2026-05-14T10:00:00.000Z", notes: "Sample entry from the course data.", position: { lat: 38.7279, lng: -9.1409 } },
   { id: 4, cityName: "Berlin", country: "Germany", emoji: "🇩🇪", date: "2026-08-02T10:00:00.000Z", notes: "Sample entry from the course data.", position: { lat: 52.53, lng: 13.38 } },
 ];

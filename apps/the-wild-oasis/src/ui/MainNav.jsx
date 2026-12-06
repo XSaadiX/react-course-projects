@@ -6,6 +6,7 @@ import {
   HiOutlineHome,
   HiOutlineHomeModern,
   HiOutlineUsers,
+  HiOutlineArrowTopRightOnSquare,
 } from "react-icons/hi2";
 
 const NavList = styled.ul`
@@ -53,6 +54,35 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
+const GUEST_SITE = "https://the-wild-oasis-saadi.vercel.app/";
+
+// Plain <a> styled like the nav links: it leaves the dashboard for the guest website
+const ExternalLink = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+  padding: 1.2rem 2.4rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-grey-500);
+  border-top: 1px solid var(--color-grey-100);
+  transition: all 0.3s;
+
+  & svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-grey-400);
+  }
+
+  &:hover {
+    color: var(--color-brand-600);
+  }
+  &:hover svg {
+    color: var(--color-brand-600);
+  }
+`;
+
 function MainNav() {
   return (
     <nav>
@@ -88,6 +118,10 @@ function MainNav() {
           </StyledNavLink>
         </li>
       </NavList>
+      <ExternalLink href={GUEST_SITE} target="_blank" rel="noreferrer">
+        <HiOutlineArrowTopRightOnSquare />
+        <span>Guest website</span>
+      </ExternalLink>
     </nav>
   );
 }
